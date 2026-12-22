@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Onicus медиакит</title>
 <meta name="claude:search" content="Медиакит игрового автора Onicus: шапка канала с аватаром, цифры просмотров по площадкам, таблица аудитории по полу, возрасту и странам, описание формата и варианты сотрудничества для брендов и авторов. Оранжевая новогодняя страница в стиле профиля канала, с гирляндами, снежинками и кнопкой связи в Telegram. Похоже на медиакит блогера или страницу для рекламодателей.">
-<meta name="description" content="Onicus — игровой автор: короткие ролики с озвучкой про GTA 6 и игры. Около 538 тысяч просмотров в Instagram за 30 дней, аудитория — мужчины 18–44 из России и СНГ. Интеграции и коллаборации.">
+<meta name="description" content="Onicus — игровой автор: короткие ролики с озвучкой про GTA 6 и игры. Около 577 тысяч просмотров в Instagram за 30 дней, аудитория — мужчины 18–44 из России и СНГ. Интеграции и коллаборации.">
 <meta property="og:title" content="Onicus — медиакит игрового автора">
 <meta property="og:description" content="Короткие ролики с озвучкой про GTA 6 и игры. Instagram, TikTok, YouTube. Интеграции и коллаборации.">
 <meta property="og:image" content="assets/og-ny.jpg">
@@ -46,6 +46,17 @@ h1,h2,h3{font-family:Unbounded,Manrope,system-ui,sans-serif;line-height:1.05;let
 @keyframes pop{from{transform:scale(.6) rotate(-8deg);opacity:0}to{transform:none;opacity:1}}
 .sticker{transition:transform .35s cubic-bezier(.3,1.6,.5,1)}.sticker:hover{transform:rotate(-5deg) scale(1.04)}
 .btn.main{position:relative;overflow:hidden}.btn.main::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);transition:left .7s ease}.btn.main:hover::after{left:130%}
+.prog{position:absolute;left:0;bottom:0;height:3px;width:100%;background:linear-gradient(90deg,var(--or2),var(--or));transform:scaleX(0);transform-origin:0 50%}
+.big{position:relative;overflow:hidden;isolation:isolate}
+.big::before{content:"";position:absolute;inset:-40%;z-index:-1;background:radial-gradient(closest-side,rgba(245,154,11,.32),transparent 70%);animation:glow 9s ease-in-out infinite alternate}
+@keyframes glow{0%{transform:translate(-18%,-12%)}50%{transform:translate(16%,8%)}100%{transform:translate(-6%,18%)}}
+.tile,.cards li{position:relative;overflow:hidden;isolation:isolate}
+.tile::before,.cards li::before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .3s;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),var(--spot),transparent 70%)}
+.tile{--spot:rgba(242,107,15,.16)}.cards li{--spot:rgba(245,154,11,.22)}
+.tile:hover::before,.cards li:hover::before{opacity:1}
+.cards li{transition:transform .3s ease,box-shadow .3s ease}.cards li:hover{transform:translateY(-4px);box-shadow:0 12px 30px -12px rgba(0,0,0,.5)}
+.tbl tbody tr:not(.grp){transition:background .2s}.tbl tbody tr:not(.grp):hover{background:color-mix(in srgb,var(--or) 9%,transparent)}
+.path li{transition:transform .3s ease}.path li:hover{transform:translateX(6px)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -75,6 +86,7 @@ h1,h2,h3{font-family:Unbounded,Manrope,system-ui,sans-serif;line-height:1.05;let
     <a class="btn" href="https://t.me/Onikusss">Написать</a>
   </div>
   <svg class="garland" data-g="nav" aria-hidden="true"></svg>
+  <div class="prog" aria-hidden="true"></div>
 </header>
 
 <style>
@@ -111,7 +123,7 @@ h1,h2,h3{font-family:Unbounded,Manrope,system-ui,sans-serif;line-height:1.05;let
           <p class="handle">Игровой автор · Instagram, TikTok, YouTube</p>
         </div>
       </div>
-      <p class="lead">Короткие ролики с озвучкой про игры. Сейчас главная тема — GTA 6: разбираю трейлеры, детали и слухи так, чтобы было интересно досмотреть до конца.</p>
+      <p class="lead">Короткие ролики с озвучкой про игры. Сейчас главная тема — GTA 6: рассказываю про детали, новости и теории так, чтобы было интересно досмотреть до конца.</p>
       <div class="ctas">
         <a class="btn main" href="https://t.me/Onikusss">Обсудить сотрудничество</a>
         <a class="btn ghost" href="#formats">Форматы</a>
@@ -123,12 +135,22 @@ h1,h2,h3{font-family:Unbounded,Manrope,system-ui,sans-serif;line-height:1.05;let
       </ul>
     </div>
     <aside class="big" aria-label="Главная цифра">
-      <p class="n">538 тыс.</p>
+      <p class="n">577 тыс.</p>
       <p class="l">просмотров Reels в Instagram за последние 30 дней</p>
       <p class="s">Канал запущен недавно: почти весь этот охват пришёл из рекомендаций, а не от подписчиков.</p>
     </aside>
   </div>
 </section>
+
+<style>
+.ticker{background:#1b0f0d;color:var(--or2);overflow:hidden;border-block:3px solid var(--mar)}
+.ticker .tk{display:flex;width:max-content;animation:tk 38s linear infinite}
+.ticker .tk>div{display:flex;align-items:center;gap:22px;padding:14px 11px;font-family:Unbounded,sans-serif;font-weight:600;font-size:clamp(15px,1.6vw,19px);white-space:nowrap}
+.ticker i{font-style:normal;color:#fff;opacity:.7;font-size:.8em}
+.ticker:hover .tk{animation-play-state:paused}
+@keyframes tk{to{transform:translateX(-50%)}}
+</style>
+<div class="ticker" aria-hidden="true"><div class="tk"><div><span>GTA 6</span><i>✦</i><span>новости</span><i>✦</i><span>детали</span><i>✦</i><span>теории</span><i>✦</i><span>820 тыс.+ просмотров в месяц</span><i>✦</i><span>Instagram</span><i>✦</i><span>TikTok</span><i>✦</i><span>YouTube</span><i>✦</i></div><div><span>GTA 6</span><i>✦</i><span>новости</span><i>✦</i><span>детали</span><i>✦</i><span>теории</span><i>✦</i><span>820 тыс.+ просмотров в месяц</span><i>✦</i><span>Instagram</span><i>✦</i><span>TikTok</span><i>✦</i><span>YouTube</span><i>✦</i></div></div></div>
 
 <style>
 .num{background:var(--or);color:#1b0f0d}
@@ -148,12 +170,12 @@ h1,h2,h3{font-family:Unbounded,Manrope,system-ui,sans-serif;line-height:1.05;let
   <div class="wrap">
     <div class="head"><h2>Охват растёт с первых недель</h2><svg class="snow" viewBox="0 0 300 110" aria-hidden="true"><use href="#flake" x="40" y="58" width="56" height="56" transform="translate(-28 -28)"/><use href="#flake" x="150" y="30" width="36" height="36" transform="translate(-18 -18)"/><use href="#flake" x="250" y="66" width="70" height="70" transform="translate(-35 -35)"/><circle cx="100" cy="90" r="4" fill="#fff"/><circle cx="200" cy="20" r="3.5" fill="#fff"/><circle cx="290" cy="12" r="3" fill="#fff"/></svg></div>
     <ul class="tiles">
-      <li class="tile"><b>770 тыс.+</b><span>просмотров за месяц</span><small>Instagram, TikTok и YouTube вместе</small></li>
-      <li class="tile"><b>538 тыс.</b><span>просмотров в Instagram</span><small>Reels за 30 дней, 315 тыс. уникальных зрителей</small></li>
-      <li class="tile"><b>182,6 тыс.</b><span>просмотров в TikTok</span><small>за 28 дней, 142 тыс. зрителей и 958 комментариев</small></li>
-      <li class="tile"><b>56,2 тыс.</b><span>просмотров на YouTube</span><small>за 28 дней, больше 90 тыс. за всё время канала</small></li>
+      <li class="tile"><b>820 тыс.+</b><span>просмотров за месяц</span><small>Instagram, TikTok и YouTube вместе</small></li>
+      <li class="tile"><b>577 тыс.</b><span>просмотров в Instagram</span><small>Reels за 30 дней, 338 тыс. уникальных зрителей</small></li>
+      <li class="tile"><b>187,2 тыс.</b><span>просмотров в TikTok</span><small>за 28 дней, 148 тыс. зрителей и 972 комментария</small></li>
+      <li class="tile"><b>56,6 тыс.</b><span>просмотров на YouTube</span><small>за 28 дней, канал запущен в сентябре 2026</small></li>
     </ul>
-    <p class="note">Данные из статистики площадок: Instagram за 30 дней, TikTok и YouTube за 28 дней, по 12 декабря 2026 года. Скриншоты пришлю по запросу.</p>
+    <p class="note">Данные из статистики площадок: Instagram за 30 дней, TikTok и YouTube за 28 дней, по 20–21 декабря 2026 года. Скриншоты пришлю по запросу.</p>
   </div>
 </section>
 
@@ -187,7 +209,7 @@ h1,h2,h3{font-family:Unbounded,Manrope,system-ui,sans-serif;line-height:1.05;let
         <li><b>80–95%</b><span>зрителей мужчины</span></li>
         <li><b>9 из 10</b><span>зрителей в возрасте 18–44 лет, ядро <span style="white-space:nowrap">25–34</span></span></li>
         <li><b>86%</b><span>смотрят с телефона (YouTube)</span></li>
-        <li><b>167</b><span>комментариев и 158 репостов под одним роликом «94% не прошли GTA 6»: формат с вопросом к зрителю запускает обсуждение</span></li>
+        <li><b>68%</b><span>зрителей Shorts не пролистывают ролик, а смотрят дальше (YouTube)</span></li>
       </ul>
     </div>
     <div class="tbl">
@@ -195,18 +217,18 @@ h1,h2,h3{font-family:Unbounded,Manrope,system-ui,sans-serif;line-height:1.05;let
         <thead><tr><th>Доля зрителей</th><th>YouTube</th><th>TikTok</th><th>Instagram</th></tr></thead>
         <tbody>
           <tr class="grp"><td colspan="4">Пол</td></tr>
-          <tr><td>Мужчины</td><td class="hi">88,4%</td><td class="hi">80%</td><td class="hi">94,7%</td></tr>
+          <tr><td>Мужчины</td><td class="hi">88,9%</td><td class="hi">81%</td><td class="hi">94,7%</td></tr>
           <tr class="grp"><td colspan="4">Возраст</td></tr>
-          <tr><td>18–24</td><td>16,9%</td><td>34,7%</td><td>19,4%</td></tr>
-          <tr><td>25–34</td><td class="hi">52,1%</td><td class="hi">48,0%</td><td class="hi">59,8%</td></tr>
-          <tr><td>35–44</td><td>21,9%</td><td>9,1%</td><td>18,4%</td></tr>
+          <tr><td>18–24</td><td>17,2%</td><td>34,6%</td><td>19,4%</td></tr>
+          <tr><td>25–34</td><td class="hi">52,7%</td><td class="hi">48,1%</td><td class="hi">59,8%</td></tr>
+          <tr><td>35–44</td><td>21,6%</td><td>9,1%</td><td>18,4%</td></tr>
           <tr class="grp"><td colspan="4">Страна</td></tr>
-          <tr><td>Россия</td><td class="hi">48,6%</td><td class="hi">37,7%</td><td class="hi">62,4%</td></tr>
-          <tr><td>Украина</td><td>8,3%</td><td>14,6%</td><td>13,1%</td></tr>
-          <tr><td>Казахстан</td><td>4,9%</td><td>6,4%</td><td>4,1%</td></tr>
+          <tr><td>Россия</td><td class="hi">51,2%</td><td class="hi">37,8%</td><td class="hi">62,4%</td></tr>
+          <tr><td>Украина</td><td>8,7%</td><td>14,7%</td><td>13,1%</td></tr>
+          <tr><td>Казахстан</td><td>5,0%</td><td>6,4%</td><td>4,1%</td></tr>
         </tbody>
       </table>
-      <p>YouTube и TikTok за 28 дней по 12 декабря 2026 года, Instagram по ролику «94% не прошли GTA 6».</p>
+      <p>YouTube и TikTok за 28 дней по 20–21 декабря 2026 года, Instagram по ролику «94% не прошли GTA 6».</p>
     </div>
   </div>
 </section>
@@ -229,12 +251,11 @@ h1,h2,h3{font-family:Unbounded,Manrope,system-ui,sans-serif;line-height:1.05;let
     <div>
       <h2>Формат, который выбрали зрители</h2>
       <p>Канал про игры в целом, а сейчас почти полностью про GTA 6: самую ожидаемую игру, вокруг которой каждый день появляются новости, детали и теории.</p>
-      <p>Формат нашёлся по цифрам, а не по наитию. Я пробовал разное и оставил то, что стабильно собирает просмотры. Всё делаю сам: идея, сценарий, озвучка, монтаж и публикация.</p>
     </div>
     <ol class="path" aria-label="Как менялся формат">
       <li><i>1</i><div><h3>Скетчи</h3><p>Первые ролики, чтобы понять площадки и аудиторию.</p></div></li>
       <li><i>2</i><div><h3>Эдиты по GTA</h3><p>Залетали только под короткий вирусный тренд, стабильного охвата не давали.</p></div></li>
-      <li class="now"><i>3</i><div><h3>Озвучка и разборы</h3><p>Обсуждаю моменты, трейлеры и детали игры. Этот формат дал основной рост.</p></div></li>
+      <li class="now"><i>3</i><div><h3>Озвучка и разборы</h3><p>Обсуждаю моменты, новости и детали игры. Этот формат дал основной рост.</p></div></li>
     </ol>
   </div>
 </section>
@@ -357,6 +378,10 @@ if(!reduce&&'IntersectionObserver' in window){
     if(e.target.dataset.cnt)run(counters[e.target.dataset.cnt]);revealIO.unobserve(e.target)}),{threshold:.15,rootMargin:'0px 0px -5% 0px'});
   targets.forEach(el=>revealIO.observe(el));
   setTimeout(()=>targets.forEach(el=>el.classList.add('in')),6000);
+  const pr=document.querySelector('.prog');
+  if(pr){let q=0;const upd=()=>{q=0;const h=document.documentElement.scrollHeight-innerHeight;pr.style.transform=`scaleX(${h>0?Math.min(1,scrollY/h):0})`};
+    addEventListener('scroll',()=>{if(!q){q=1;requestAnimationFrame(upd)}},{passive:true});upd();}
+  if(matchMedia('(hover:hover)').matches)document.querySelectorAll('.tile,.cards li').forEach(el=>el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();el.style.setProperty('--mx',(e.clientX-r.left)+'px');el.style.setProperty('--my',(e.clientY-r.top)+'px')}));
   const cv=document.querySelector('.snowfx');
   if(cv){const ctx=cv.getContext('2d');let W=0,H=0,dpr=1,on=true,flakes=[];
     const size=()=>{dpr=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
